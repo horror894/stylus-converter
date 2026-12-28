@@ -9,6 +9,12 @@ function getPath(address) {
 }
 
 describe('测试 CSS Selector', () => {
+  it('keeps a nested class selector on its own line after a property', () => {
+    const stylus = '.foo\n  height:1px\n  .bar\n    height:2px'
+    const scss = '.foo {\n  height: 1px;\n  .bar {\n    height: 2px;\n  }\n}\n'
+    expect(converter(stylus)).to.equal(scss)
+  })
+
   it('CSS Selector', done => {
     fs.readFile(getPath('./stylus/selector.styl'), (err, res) => {
       if (err) return

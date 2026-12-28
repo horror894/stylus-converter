@@ -229,8 +229,8 @@ function visitSelector(node) {
 
 function visitGroup(node) {
   invariant(node, 'Missing node param');
-  const before = handleLinenoAndIndentation(node)
-  oldLineno = node.lineno
+  // Let visitSelector emit the line breaks before advancing to the selector line.
+  oldLineno = Math.min(oldLineno, node.lineno)
   const nodes = nodesToJSON(node.nodes)
   let selector = ''
   nodes.forEach((node, idx) => {
